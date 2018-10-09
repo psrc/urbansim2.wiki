@@ -28,7 +28,7 @@
   * Faster run times
   * Easier to work with and modify
   * Compatible with Python 3x 
- * Consistency with other implementations, tools and models
+* Consistency with other implementations, tools and models
   * Opportunities for collaboration
   * Compatible with paid products being developed by UrbanSim Inc. 
   * Better alignment with ActivitySim?
