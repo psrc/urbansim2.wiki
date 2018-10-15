@@ -14,6 +14,11 @@
 * PSRC's Landuse forecasts are created using allocation mode to meet jurisdictional growth targets. 
 * This is a must have for UrbanSim 2. 
 * Current implementation runs allocation mode every five years to ensure control totals are met. Allocation mode basically runs, in a loop, an Urbansim instance for each jurisdictional control total. 
+* Give us an opportunity to think of a better implementation, perhaps run for every simulation year. 
+## Sampling:
+* Need to support targeted sampling:
+  * For example- in the hlcm, use household income group to sample alternatives that meet a min and max price range for each income group.
+  * Explore possible ways to implement this, including how Urbansim currently does it.  
  
 
 
