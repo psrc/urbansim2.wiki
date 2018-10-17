@@ -31,15 +31,32 @@ The developer model consists of two parts:
 
 See [UDST example](https://github.com/UDST/developer/blob/master/docs/examples.rst).
 
-The following text describes how it works. It is currently developed in the branch newdeveloper.
+The following text describes how it works. It is currently developed in the branch newdeveloper. As of 10/16/2018, the repo UDST/developer should be set to use the keep-suboptimal branch.
+
+### Inputs
+
+1. parcels table
+2. buildings table
+3. development templates table and development template components table
+4. development constraints table
+5. table zoning_heights with columns plan_type_id, max_far, max_dua, max_height
+6. Table parcel_zoning is automatically created by combining development_constraints and zoning_heights. It is indexed by three attributes: parcel_id, generic_land_use_type_id, constraint_type
+7. configuration file [proforma.yaml](https://github.com/psrc/urbansim2/blob/newdeveloper/configs/proforma.yaml)
 
 ### Feasibility model
 
 It is implemented in the orca step [`proforma_feasibility`](https://github.com/psrc/urbansim2/blob/newdeveloper/psrc_urbansim/models.py#L120).
 
-1. Using the zoning dataset, various parcel attributes are computed (`max_far`, `max_dua`, `max_height`), as well as other parcel attributes are derived from buildings.
+1. Using the parcel_zoning dataset, parcel attributes `max_far`, `max_dua`, `max_height` are derived. Using the buildings table, attributes `ave_unit_size` and `land_cost` are computed. 
 2. The parcel dataset is reduced to empty parcels and those that can be redeveloped.
-3. Create a feasibility dataset, i.e. set of projects that can be developed on parcels (function [`run_feasibility`](https://github.com/psrc/urbansim2/blob/newdeveloper/psrc_urbansim/developer_models.py#L173); it is adopted from [here](https://github.com/urbansim/urbansim_parcels/blob/master/urbansim_parcels/utils.py#L744)).
+3. Create a feasibility dataset, i.e. set of projects that can be developed on parcels (function [`run_feasibility`](https://github.com/psrc/urbansim2/blob/newdeveloper/psrc_urbansim/developer_models.py#L173); it is adopted from [here](https://github.com/urbansim/urbansim_parcels/blob/master/urbansim_parcels/utils.py#L744)):
+    1. Object of class `SqFtProForma` is created. It holds default settings about forms.
+    2. This object is updated, so that the default values are replaced with values coming from templates and template components. It results in 34 forms (from 8 building types).
+    3. Price for each use is computed.
+    4. For each form it is determined on which parcel it is allowed.
+    5. For each form and parking configuration, profitability is generated. This step is the core function of the model. It is implemented in [_lookup_parking_cfg](https://github.com/UDST/developer/blob/dev/developer/sqftproforma.py#L639).
+    6. If more than one proposal per parcel is to be kept, the data frame is sorted by the `max_profit` column and the largest `proposals_to_keep` proposals are kept. Otherwise, only the maximum profit proposal is kept. 
+    7. Residential cost can be converted to yearly rent by applying a cap rate.
 
 _More details to come._
 
