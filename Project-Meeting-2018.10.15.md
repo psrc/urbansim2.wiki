@@ -23,7 +23,7 @@
 * Focus on Developer model:
   * Some work has been done on the Multiple Proposals issue-  https://github.com/UDST/developer/tree/keep-suboptimal
   * Hana has reached out to Eddie Janowicz at UDST to see if this work will get merged with the trunk. Sounds like this will happen. 
-  * Hana, with help from Stefan/Brice will look into this code, figure out what is there, what is missing, possibly pull code and start working on it. Start a 'sprint' to implement functional developer model.
+  * Hana, with help from team will look into this code, figure out what is there, what is missing, possibly pull code and start working on it. Start a 'sprint' to implement functional developer model.
 * Start specifying allocation mode:
   * Project Team will start thinking about this. Possibly borrow some ideas from ActivitySim multi-processing work. 
 * Sampling:
