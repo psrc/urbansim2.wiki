@@ -37,6 +37,7 @@ The following text describes how it works. It is currently developed in the bran
 
 1. parcels table
 2. buildings table
+3. target vacancies table
 3. development templates table and development template components table
 4. development constraints table
 5. table zoning_heights with columns plan_type_id, max_far, max_dua, max_height
@@ -58,6 +59,10 @@ It is implemented in the orca step [`proforma_feasibility`](https://github.com/p
     6. If more than one proposal per parcel is to be kept, the data frame is sorted by the `max_profit` column and the largest `proposals_to_keep` proposals are kept. Otherwise, only the maximum profit proposal is kept. 
     7. Residential cost can be converted to yearly rent by applying a cap rate.
     8. After iterating over all forms, results are concatenated, stored in orca as a table `feasibility` and returned.
+
+### Developer Picker
+1. Using the target vacancies table and the existing number of agents in each building type, compute the required number of units (job spaces or residential units) to build.
+
 
 _More details to come._
 
