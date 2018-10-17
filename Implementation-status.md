@@ -54,9 +54,10 @@ It is implemented in the orca step [`proforma_feasibility`](https://github.com/p
     2. This object is updated, so that the default values are replaced with values coming from templates and template components. It results in 34 forms (from 8 building types).
     3. Price for each use is computed.
     4. For each form it is determined on which parcel it is allowed.
-    5. For each form and parking configuration, profitability is generated. This step is the core function of the model. It is implemented in [_lookup_parking_cfg](https://github.com/UDST/developer/blob/dev/developer/sqftproforma.py#L639).
+    5. For each form and parking configuration, profitability is generated. This step is the core function of the model. It is implemented in [_lookup_parking_cfg](https://github.com/UDST/developer/blob/dev/developer/sqftproforma.py#L639). It calculates the maximum profit for each form (column `max_profit`).
     6. If more than one proposal per parcel is to be kept, the data frame is sorted by the `max_profit` column and the largest `proposals_to_keep` proposals are kept. Otherwise, only the maximum profit proposal is kept. 
     7. Residential cost can be converted to yearly rent by applying a cap rate.
+    8. After iterating over all forms, results are concatenated, stored in orca as a table `feasibility` and returned.
 
 _More details to come._
 
