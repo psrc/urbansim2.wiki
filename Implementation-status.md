@@ -20,8 +20,8 @@ This page describes the current status of the implementation on the [dev branch]
 * Needs a re-estimation
 * Config files: ``repmnr.yaml`` (input to estimation), ``repmnrcoef.yaml`` (output of estimation and input to simulation)
 
-<div id='id-hlcm'/>
 ## Household location choice model
+<div id='id-hlcm'/>
 
 * Currently, uses random sampling of alternatives with equal weights.
 * Would like to base the weights on current location (i.e. sample more alternatives from close by than from further away). Scott Bridwell wrote code for it - need to incorporate it.
@@ -31,8 +31,9 @@ This page describes the current status of the implementation on the [dev branch]
 * When we estimate, the estimation households are added to all households to create the households universe.
 * For simulation, currently there are no capacity restrictions (Scott's code should help).
 
-<div id='id-proforma'/>
+
 ## Developer model
+<div id='id-proforma'/>
 
 The developer model consists of two parts:
 1. Feasibility model
