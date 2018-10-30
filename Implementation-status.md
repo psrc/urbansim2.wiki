@@ -81,9 +81,9 @@ Runs separately for residential and non-residential.
 
 1. Using the target vacancies table and the existing number of agents in each building type, compute the required number of units (job spaces or residential units) to build.
 2. Infeasible proposals are removed. Here, column `ave_unit_size` is set to be minimum of the `min_unit_size` settings (set to 400). Only proposals on parcels smaller then `max_parcel_size` are kept (currently set to 2,000,000 which still eliminates a few proposals). Residential units are computed as `residential_sqft / ave_unit_size`. Job spaces are computed as `non_residential_sqft / bldg_sqft_per_job` where `bldg_sqft_per_job` is configured to be 400. TODO: _Set bldg_sqft_per_job to be an array as in opus-urbansim._
-3. Net units for each proposal are calculated and only those proposal are kept where net units is positive.
-4. Selection probabilities are computed. One can pass an own function for this computation (argument `profit_to_prob_func`). By default it is `max_profit` per sqft scaled to sum to 1.
-5. Proposals are selected, by default using the probabilities above. If multiple proposals per parcel are selected, only the first one is kept and more proposals are sampled until there are either no proposals left or the target vacancy is met. User can supply her/his own selection function via the argument `custom_selection_func`. 
+3. Net units for each proposal are calculated and only those proposals are kept where net units is positive.
+4. Selection probabilities are computed. One can pass an own function for this computation (argument `profit_to_prob_func`). By default it is `max_profit` per sqft scaled to sum to 1 over all proposals.
+5. Proposals are selected, by default using the probabilities above. If multiple proposals per parcel are selected, only the first one per parcel is kept and more proposals are sampled until there are either no proposals left or the target vacancy is met. User can supply her/his own selection function via the argument `custom_selection_func`. 
 
 TODO: _The target units is suppose to be an integer, i.e. one number for all residential proposals and one number for all non-residential proposals. In our case it is a dictionary with one number per building type. The function [_select_buildings](https://github.com/UDST/developer/blob/master/developer/develop.py#L406) assumes it is an integer and prints out warning that there are not enough units to build. Need to write `custom_selection_func` to do the selection by building type._
 
