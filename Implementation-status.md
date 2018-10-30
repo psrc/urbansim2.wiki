@@ -6,6 +6,7 @@ This page describes the current status of the implementation on the [dev branch]
 - [Developer model](#id-proforma)
 
 ## Real estate price model
+<a id="id-repm"></a>
 <div id='id-repm'/>
 
 ### Residential
@@ -33,6 +34,7 @@ This page describes the current status of the implementation on the [dev branch]
 
 
 ## Developer model
+<a id="id-proforma"></a>
 <div id='id-proforma'/>
 
 The developer model consists of two parts:
