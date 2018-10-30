@@ -5,8 +5,9 @@ This page describes the current status of the implementation on the [dev branch]
 - [Household location choice model](#id-hlcm)
 - [Developer model](#id-proforma)
 
-<div id='id-repm'/>
 ## Real estate price model
+<div id='id-repm'/>
+
 ### Residential
 
 * Estimation works
