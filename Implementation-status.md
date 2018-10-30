@@ -1,27 +1,30 @@
 This page describes the current status of the implementation on the [dev branch](https://github.com/psrc/urbansim2/tree/dev).
 
-## Table of contents
+# Table of contents
 - [Real estate price model](#id-repm)
 - [Household location choice model](#id-hlcm)
 - [Developer model](#id-proforma)
+  - [Inputs](#inputs)
+  - [Feasibility model](#feasibility-model)
+  - [Developer picker](#developer-picker)
 
 <a id="id-repm"></a>
-## Real estate price model
+# Real estate price model
 
-### Residential
+## Residential
 
 * Estimation works
 * Needs a re-estimation
 * Config files: ``repmres.yaml`` (input to estimation), ``repmrescoef.yaml`` (output of estimation and input to simulation)
 
-### Non-Residential
+## Non-Residential
 
 * Estimation works
 * Needs a re-estimation
 * Config files: ``repmnr.yaml`` (input to estimation), ``repmnrcoef.yaml`` (output of estimation and input to simulation)
 
 <a id="id-hlcm"></a>
-## Household location choice model
+# Household location choice model
 
 * Currently, uses random sampling of alternatives with equal weights.
 * Would like to base the weights on current location (i.e. sample more alternatives from close by than from further away). Scott Bridwell wrote code for it - need to incorporate it.
@@ -32,7 +35,7 @@ This page describes the current status of the implementation on the [dev branch]
 * For simulation, currently there are no capacity restrictions (Scott's code should help).
 
 <a id="id-proforma"></a>
-## Developer model
+# Developer model
 
 The developer model consists of two parts:
 1. Feasibility model
@@ -43,7 +46,7 @@ See [UDST example](https://github.com/UDST/developer/blob/master/docs/examples.r
 The following text describes how it works. It is currently developed in the branch newdeveloper. 
 <!-- As of 10/16/2018, the repo UDST/developer should be set to use the keep-suboptimal branch.-->
 
-### Inputs
+## Inputs
 
 1. parcels table
 2. buildings table
@@ -54,7 +57,7 @@ The following text describes how it works. It is currently developed in the bran
 6. Table parcel_zoning is automatically created by combining development_constraints and zoning_heights. It is indexed by three attributes: parcel_id, generic_land_use_type_id, constraint_type
 7. configuration file [proforma.yaml](https://github.com/psrc/urbansim2/blob/newdeveloper/configs/proforma.yaml)
 
-### Feasibility model
+## Feasibility model
 
 It is implemented in the orca step [`proforma_feasibility`](https://github.com/psrc/urbansim2/blob/newdeveloper/psrc_urbansim/models.py#L120).
 
@@ -70,7 +73,7 @@ It is implemented in the orca step [`proforma_feasibility`](https://github.com/p
     7. Residential cost can be converted to yearly rent by applying a cap rate.
     8. After iterating over all forms, results are concatenated, stored in orca as a table `feasibility` and returned.
 
-### Developer Picker
+## Developer Picker
 1. Using the target vacancies table and the existing number of agents in each building type, compute the required number of units (job spaces or residential units) to build.
 
 
