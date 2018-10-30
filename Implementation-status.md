@@ -31,7 +31,8 @@ The developer model consists of two parts:
 
 See [UDST example](https://github.com/UDST/developer/blob/master/docs/examples.rst).
 
-The following text describes how it works. It is currently developed in the branch newdeveloper. As of 10/16/2018, the repo UDST/developer should be set to use the keep-suboptimal branch.
+The following text describes how it works. It is currently developed in the branch newdeveloper. 
+<!-- As of 10/16/2018, the repo UDST/developer should be set to use the keep-suboptimal branch.-->
 
 ### Inputs
 
