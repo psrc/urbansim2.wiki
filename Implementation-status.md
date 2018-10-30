@@ -20,7 +20,7 @@ This page describes the current status of the implementation on the [dev branch]
 * Needs a re-estimation
 * Config files: ``repmnr.yaml`` (input to estimation), ``repmnrcoef.yaml`` (output of estimation and input to simulation)
 
-<a id="id-repm"></a>
+<a id="id-hlcm"></a>
 ## Household location choice model
 
 * Currently, uses random sampling of alternatives with equal weights.
