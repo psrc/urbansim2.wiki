@@ -1,13 +1,12 @@
 This page describes the current status of the implementation on the [dev branch](https://github.com/psrc/urbansim2/tree/dev).
 
-## Table of content
+## Table of contents
 - [Real estate price model](#id-repm)
 - [Household location choice model](#id-hlcm)
 - [Developer model](#id-proforma)
 
 <a id="id-repm"></a>
 ## Real estate price model
-
 
 ### Residential
 
@@ -21,8 +20,8 @@ This page describes the current status of the implementation on the [dev branch]
 * Needs a re-estimation
 * Config files: ``repmnr.yaml`` (input to estimation), ``repmnrcoef.yaml`` (output of estimation and input to simulation)
 
+<a id="id-repm"></a>
 ## Household location choice model
-<div id='id-hlcm'/>
 
 * Currently, uses random sampling of alternatives with equal weights.
 * Would like to base the weights on current location (i.e. sample more alternatives from close by than from further away). Scott Bridwell wrote code for it - need to incorporate it.
@@ -34,8 +33,6 @@ This page describes the current status of the implementation on the [dev branch]
 
 <a id="id-proforma"></a>
 ## Developer model
-
-<div id='id-proforma'/>
 
 The developer model consists of two parts:
 1. Feasibility model
