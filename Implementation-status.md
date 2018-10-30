@@ -43,7 +43,7 @@ The developer model consists of two parts:
 
 See [UDST example](https://github.com/UDST/developer/blob/master/docs/examples.rst).
 
-The following text describes how it works. It is currently developed in the branch newdeveloper. 
+The following text describes how it works. It is currently developed in the branch [newdeveloper](https://github.com/psrc/urbansim2/tree/newdeveloper). 
 <!-- As of 10/16/2018, the repo UDST/developer should be set to use the keep-suboptimal branch.-->
 
 ## Inputs
@@ -62,16 +62,16 @@ The following text describes how it works. It is currently developed in the bran
 It is implemented in the orca step [`proforma_feasibility`](https://github.com/psrc/urbansim2/blob/newdeveloper/psrc_urbansim/models.py#L120).
 
 1. Using the parcel_zoning dataset, parcel attributes `max_far`, `max_dua`, `max_height` are derived. Using the buildings table, attributes `ave_unit_size` and `land_cost` are computed. 
-2. The parcel dataset is reduced to empty parcels and those that can be redeveloped.
+2. The parcel dataset is reduced to empty parcels and those that can be redeveloped. This dataset will be further called "sites". The redevelopment filter is set in the model, currently the variable [capacity_opportunity_non_gov](https://github.com/psrc/urbansim2/blob/newdeveloper/psrc_urbansim/vars/variables_parcels.py#L51) which does include empty parcels.
 3. Create a feasibility dataset, i.e. set of projects that can be developed on parcels (function [`run_feasibility`](https://github.com/psrc/urbansim2/blob/newdeveloper/psrc_urbansim/developer_models.py#L173); it is adopted from [here](https://github.com/urbansim/urbansim_parcels/blob/master/urbansim_parcels/utils.py#L744)):
     1. Object of class `SqFtProForma` is created. It holds default settings about forms.
     2. This object is updated, so that the default values are replaced with values coming from templates and template components. It results in 34 forms (from 8 building types).
-    3. Price for each use is computed.
-    4. For each form it is determined on which parcel it is allowed.
-    5. For each form and parking configuration, profitability is generated. This step is the core function of the model. It is implemented in [_lookup_parking_cfg](https://github.com/UDST/developer/blob/dev/developer/sqftproforma.py#L639). It calculates the maximum profit for each form (column `max_profit`).
-    6. If more than one proposal per parcel is to be kept, the data frame is sorted by the `max_profit` column and the largest `proposals_to_keep` proposals are kept. Otherwise, only the maximum profit proposal is kept. 
+    3. Price for each use (or building type) is computed on each site. The corresponding function is passed via the `parcel_price_callback` argument. Currently it is simply the land value implemented in [parcel_price_placeholder](https://github.com/psrc/urbansim2/blob/newdeveloper/psrc_urbansim/developer_models.py#L33). But the idea is that each building type can have different price. These price arrays are appended to the dataset of sites as new columns with the same names as building types. TODO: _Get the price right._
+    4. For each form it is determined on which parcel it is allowed. The corresponding function is passed via the argument `parcel_use_allowed_callback`. Currently it is [parcel_is_allowed_func](https://github.com/psrc/urbansim2/blob/0e95d049351e0521befe0b463c12010798d9218f/psrc_urbansim/developer_models.py#L47). It compares the building type distribution in the form with the allowed zoning.
+    5. For each form and parking configuration (surface, deck, underground), profitability is generated. This step is the core function of the model. It is implemented in [_lookup_parking_cfg](https://github.com/UDST/developer/blob/60949cda202c3e033b74e9e3bc95aff85104d44a/developer/sqftproforma.py#L655). It weights the price column by the building type distribution to arrive at "weighted_rent". Various callback functions can be passed here, including such that modify the dataset of sites, revenues, costs and profits. Also, the maximum profit for each form (column `max_profit`) is calculated.
+    6. If more than one proposal per parcel is to be kept, the data frame is sorted by the `max_profit` column in a decreasing order, and the largest `proposals_to_keep` proposals are kept. Otherwise, only the maximum profit proposal is kept. 
     7. Residential cost can be converted to yearly rent by applying a cap rate.
-    8. After iterating over all forms, results are concatenated, stored in orca as a table `feasibility` and returned.
+    8. After iterating over all forms, results are concatenated, stored in orca as a table `feasibility` and returned. Multiple proposals per parcel are stored as separate records. Thus, the dataset index (which is parcel_id) does not need to be unique.
 
 ## Developer Picker
 1. Using the target vacancies table and the existing number of agents in each building type, compute the required number of units (job spaces or residential units) to build.
