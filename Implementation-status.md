@@ -5,9 +5,9 @@ This page describes the current status of the implementation on the [dev branch]
 - [Household location choice model](#id-hlcm)
 - [Developer model](#id-proforma)
 
-## Real estate price model
 <a id="id-repm"></a>
-<div id='id-repm'/>
+## Real estate price model
+
 
 ### Residential
 
@@ -32,9 +32,9 @@ This page describes the current status of the implementation on the [dev branch]
 * When we estimate, the estimation households are added to all households to create the households universe.
 * For simulation, currently there are no capacity restrictions (Scott's code should help).
 
-
-## Developer model
 <a id="id-proforma"></a>
+## Developer model
+
 <div id='id-proforma'/>
 
 The developer model consists of two parts:
