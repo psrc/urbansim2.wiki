@@ -56,6 +56,7 @@ The following text describes how it works. It is currently developed in the bran
 5. table zoning_heights with columns plan_type_id, max_far, max_dua, max_height
 6. Table parcel_zoning is automatically created by combining development_constraints and zoning_heights. It is indexed by three attributes: parcel_id, generic_land_use_type_id, constraint_type
 7. configuration file [proforma.yaml](https://github.com/psrc/urbansim2/blob/newdeveloper/configs/proforma.yaml)
+8. configuration files [res_developer.yaml](https://github.com/psrc/urbansim2/blob/newdeveloper/configs/res_developer.yaml) and [nonres_developer.yaml](https://github.com/psrc/urbansim2/blob/newdeveloper/configs/nonres_developer.yaml)
 
 ## Feasibility model
 
@@ -71,7 +72,8 @@ It is implemented in the orca step [`proforma_feasibility`](https://github.com/p
     5. For each form and parking configuration (surface, deck, underground), profitability is generated. This step is the core function of the model. It is implemented in [_lookup_parking_cfg](https://github.com/UDST/developer/blob/60949cda202c3e033b74e9e3bc95aff85104d44a/developer/sqftproforma.py#L655). It weights the price column by the building type distribution to arrive at "weighted_rent". Various callback functions can be passed here, including such that modify the dataset of sites, revenues, costs and profits. Also, the maximum profit for each form (column `max_profit`) is calculated.
     6. If more than one proposal per parcel is to be kept, the data frame is sorted by the `max_profit` column in a decreasing order, and the largest `proposals_to_keep` proposals are kept. Otherwise, only the maximum profit proposal is kept. 
     7. Residential cost can be converted to yearly rent by applying a cap rate.
-    8. After iterating over all forms, results are concatenated, stored in orca as a table `feasibility` and returned. Multiple proposals per parcel are stored as separate records. Thus, the dataset index (which is parcel_id) does not need to be unique.
+    8. After iterating over all forms, results are concatenated, stored in orca as a table `feasibility` and returned. Multiple proposals per parcel are stored as separate records in a long format. Thus, the dataset index (which is parcel_id) does not need to be unique. TODO: _Filter out proposals within a certain percentage of the maximum profit on parcels, e.g. 65%._
+
 
 ## Developer Picker
 1. Using the target vacancies table and the existing number of agents in each building type, compute the required number of units (job spaces or residential units) to build.
