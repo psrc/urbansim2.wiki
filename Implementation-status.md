@@ -60,14 +60,14 @@ The following text describes how it works. It is currently developed in the bran
 
 ## Feasibility model
 
-It is implemented in the orca step [`proforma_feasibility`](https://github.com/psrc/urbansim2/blob/newdeveloper/psrc_urbansim/models.py#L120).
+It is implemented in the orca step [`proforma_feasibility`](https://github.com/psrc/urbansim2/blob/newdeveloper/psrc_urbansim/models.py#L120) and in the [run_feasibility](https://github.com/psrc/urbansim2/blob/fd48bf15e5fcc985abc86d52d7e4fb66f339d89e/psrc_urbansim/developer_models.py#L175) function.
 
 1. Using the parcel_zoning dataset, parcel attributes `max_far`, `max_dua`, `max_height` are derived. Using the buildings table, attributes `ave_unit_size` and `land_cost` are computed. 
 2. The parcel dataset is reduced to empty parcels and those that can be redeveloped. This dataset will be further called "sites". The redevelopment filter is set in the model, currently the variable [capacity_opportunity_non_gov](https://github.com/psrc/urbansim2/blob/newdeveloper/psrc_urbansim/vars/variables_parcels.py#L51) which does include empty parcels.
 3. Create a feasibility dataset, i.e. set of projects that can be developed on parcels (function [`run_feasibility`](https://github.com/psrc/urbansim2/blob/newdeveloper/psrc_urbansim/developer_models.py#L173); it is adopted from [here](https://github.com/urbansim/urbansim_parcels/blob/master/urbansim_parcels/utils.py#L744)):
     1. Object of class `SqFtProForma` is created. It holds default settings about forms.
     2. This object is updated, so that the default values are replaced with values coming from templates and template components. It results in 34 forms (from 8 building types).
-    3. Price for each use (or building type) is computed on each site. The corresponding function is passed via the `parcel_price_callback` argument. Currently it is simply the land value implemented in [parcel_price_placeholder](https://github.com/psrc/urbansim2/blob/newdeveloper/psrc_urbansim/developer_models.py#L33). But the idea is that each building type can have different price. These price arrays are appended to the dataset of sites as new columns with the same names as building types. TODO: _Get the price right._
+    3. Price for each use (or building type) is computed on each site. The corresponding function is passed via the `parcel_price_callback` argument. Currently it is simply the land value implemented in [parcel_price_placeholder](https://github.com/psrc/urbansim2/blob/a6358863b907ac5a88828172440ba2b36fd44108/psrc_urbansim/developer_models.py#L33). But the idea is that each building type can have different price. These price arrays are appended to the dataset of sites as new columns with the same names as building types. TODO: _Get the price right._
     4. For each form it is determined on which parcel it is allowed. The corresponding function is passed via the argument `parcel_use_allowed_callback`. Currently it is [parcel_is_allowed_func](https://github.com/psrc/urbansim2/blob/0e95d049351e0521befe0b463c12010798d9218f/psrc_urbansim/developer_models.py#L47). It compares the building type distribution in the form with the allowed zoning.
     5. For each form and parking configuration (surface, deck, underground), profitability is generated. This step is the core function of the model. It is implemented in [_lookup_parking_cfg](https://github.com/UDST/developer/blob/60949cda202c3e033b74e9e3bc95aff85104d44a/developer/sqftproforma.py#L655). It weights the price column by the building type distribution to arrive at "weighted_rent". Various callback functions can be passed here, including such that modify the dataset of sites, revenues, costs and profits. Also, the maximum profit for each form (column `max_profit`) is calculated.
     6. If more than one proposal per parcel is to be kept, the data frame is sorted by the `max_profit` column in a decreasing order, and the largest `proposals_to_keep` proposals are kept. Otherwise, only the maximum profit proposal is kept. 
@@ -77,7 +77,7 @@ It is implemented in the orca step [`proforma_feasibility`](https://github.com/p
 
 ## Developer Picker
 
-Runs separately for residential and non-residential. 
+Runs separately for residential and non-residential. It is implemented in the [run_developer](https://github.com/psrc/urbansim2/blob/fd48bf15e5fcc985abc86d52d7e4fb66f339d89e/psrc_urbansim/developer_models.py#L275) function.
 
 1. Using the target vacancies table and the existing number of agents in each building type, compute the required number of units (job spaces or residential units) to build.
 2. Infeasible proposals are removed. Here, column `ave_unit_size` is set to be minimum of the `min_unit_size` settings (set to 400). Only proposals on parcels smaller then `max_parcel_size` are kept (currently set to 2,000,000 which still eliminates a few proposals). Residential units are computed as `residential_sqft / ave_unit_size`. Job spaces are computed as `non_residential_sqft / bldg_sqft_per_job` where `bldg_sqft_per_job` is configured to be 400. TODO: _Set bldg_sqft_per_job to be an array as in opus-urbansim._
@@ -86,7 +86,7 @@ Runs separately for residential and non-residential.
 5. Proposals are selected, by default using the probabilities above. If multiple proposals per parcel are selected, only the first one per parcel is kept and more proposals are sampled until there are either no proposals left or the target vacancy is met. User can supply her/his own selection function via the argument `custom_selection_func`. 
 6. New buildings are added to the old buildings.
 
-TODO: _The target units is suppose to be an integer, i.e. one number for all residential proposals and one number for all non-residential proposals. In our case it is a dictionary with one number per building type. The function [_select_buildings](https://github.com/UDST/developer/blob/master/developer/develop.py#L406) assumes it is an integer and prints out warning that there are not enough units to build. Need to write `custom_selection_func` to do the selection by building type._
+TODO: _The target units is suppose to be an integer, i.e. one number for all residential proposals and one number for all non-residential proposals. In our case it is a dictionary with one number per building type. The function [_select_buildings](https://github.com/UDST/developer/blob/60949cda202c3e033b74e9e3bc95aff85104d44a/developer/develop.py#L406) assumes it is an integer and prints out warning that there are not enough units to build. Need to write `custom_selection_func` to do the selection by building type._
 
 
 
