@@ -89,7 +89,6 @@ Runs separately for residential and non-residential. It is implemented in the [r
 
 TODO: _A big issue with this model is that it builds only one building per parcel. Thus, one cannot distinguish between different types of units on mix-use parcels, e.g. when multiple components are all non-residential or all residential. Can we modify the model to allow multiple buildings per parcel?_ 
 
-TODO: _The target units is suppose to be an integer, i.e. one number for all residential proposals and one number for all non-residential proposals. In our case it is a dictionary with one number per building type. The function [_select_buildings](https://github.com/UDST/developer/blob/60949cda202c3e033b74e9e3bc95aff85104d44a/developer/develop.py#L406) assumes it is an integer and prints out warning that there are not enough units to build. Need to write `custom_selection_func` to do the selection by building type._
 
 
 
