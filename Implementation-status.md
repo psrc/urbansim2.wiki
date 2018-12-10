@@ -39,12 +39,11 @@ This page describes the current status of the implementation on the [dev branch]
 
 The developer model consists of two parts:
 1. Feasibility model
-2. Developer picker (runs separately for residential and non-residential projects)
+2. Developer picker (runs for all projects at once, regardless if residential or not)
 
 See [UDST example](https://github.com/UDST/developer/blob/master/docs/examples.rst).
 
-The following text describes how it works. It is currently developed in the branch [newdeveloper](https://github.com/psrc/urbansim2/tree/newdeveloper). 
-<!-- As of 10/16/2018, the repo UDST/developer should be set to use the keep-suboptimal branch.-->
+The following text describes how it works.
 
 ## Inputs
 
