@@ -68,10 +68,10 @@ The following text describes how it works.
 
 ## Feasibility model
 
-It is implemented in the orca step [`proforma_feasibility`](https://github.com/psrc/urbansim2/blob/fd48bf15e5fcc985abc86d52d7e4fb66f339d89e/psrc_urbansim/models.py#L272) and in the [run_feasibility](https://github.com/psrc/urbansim2/blob/fd48bf15e5fcc985abc86d52d7e4fb66f339d89e/psrc_urbansim/developer_models.py#L175) function.
+It is implemented in the orca step [`proforma_feasibility`](https://github.com/psrc/urbansim2/blob/c242afd9904baad9327e5a34c8755a1468470a8f/psrc_urbansim/models.py#L273) and in the [run_feasibility](https://github.com/psrc/urbansim2/blob/c242afd9904baad9327e5a34c8755a1468470a8f/psrc_urbansim/sqftproforma.py#L121) function.
 
 1. Using the parcel_zoning dataset, parcel attributes `max_far`, `max_dua`, `max_height` are derived. Using the buildings table, attributes `ave_unit_size` and `land_cost` are computed. 
-2. The parcel dataset is reduced to empty parcels and those that can be redeveloped. This dataset will be further called "sites". The redevelopment filter is set in the model, currently the variable [capacity_opportunity_non_gov](https://github.com/psrc/urbansim2/blob/newdeveloper/psrc_urbansim/vars/variables_parcels.py#L51) which does include empty parcels.
+2. The parcel dataset is reduced to empty parcels and those that can be redeveloped. This dataset will be further called "sites". The redevelopment filter is set in the model, currently the variable [capacity_opportunity_non_gov](https://github.com/psrc/urbansim2/blob/c242afd9904baad9327e5a34c8755a1468470a8f/psrc_urbansim/vars/variables_parcels.py#L66) which does include empty parcels.
 3. Create a feasibility dataset, i.e. set of projects that can be developed on parcels (function [`run_feasibility`](https://github.com/psrc/urbansim2/blob/fd48bf15e5fcc985abc86d52d7e4fb66f339d89e/psrc_urbansim/developer_models.py#L175); it is adopted from [here](https://github.com/urbansim/urbansim_parcels/blob/master/urbansim_parcels/utils.py#L744)):
     1. Object of class `SqFtProForma` is created. It holds default settings about forms.
     2. This object is updated, so that the default values are replaced with values coming from templates and template components. It results in 34 forms (from 8 building types).
