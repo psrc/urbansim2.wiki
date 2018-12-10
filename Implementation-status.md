@@ -47,15 +47,24 @@ The following text describes how it works.
 
 ## Inputs
 
-1. parcels table
-2. buildings table
-3. target vacancies table
-3. development templates table and development template components table
-4. development constraints table
-5. table zoning_heights with columns plan_type_id, max_far, max_dua, max_height
-6. Table parcel_zoning is automatically created by combining development_constraints and zoning_heights. It is indexed by three attributes: parcel_id, generic_land_use_type_id, constraint_type
-7. Feasibility model uses the configuration file [proforma.yaml](https://github.com/psrc/urbansim2/blob/newdeveloper/configs/proforma.yaml)
-8. Developer picker uses configuration files [res_developer.yaml](https://github.com/psrc/urbansim2/blob/newdeveloper/configs/res_developer.yaml) (for residential projects) and [nonres_developer.yaml](https://github.com/psrc/urbansim2/blob/newdeveloper/configs/nonres_developer.yaml) (for non-residential projects).
+1. Standard tables: 
+    - parcels
+    - buildings
+    - target_vacancies
+    - development_templates, development_template_components
+    - development_constraints
+    - other dependent tables, e.g. households and jobs, for computing vacancies etc.
+2. Table **zoning_heights** with the following columns:
+    - plan_type_id
+    - max_far (maximum far allowed by zoning)
+    - max_dua (maximum dwelling units per acre allowed by zoning)
+    - max_height (maximum height allowed by zoning)
+3. Table **parcel_zoning** is automatically created by combining development_constraints and zoning_heights. It is indexed by three attributes: parcel_id, generic_land_use_type_id, constraint_type
+4. **Configurations**:
+    - Feasibility model: [proforma.yaml](https://github.com/psrc/urbansim2/blob/master/configs/proforma.yaml)
+    - Developer picker: [developer.yaml](https://github.com/psrc/urbansim2/blob/master/configs/developer.yaml)
+
+    See those files for additional constraints and assumptions.  
 
 ## Feasibility model
 
