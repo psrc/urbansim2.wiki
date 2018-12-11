@@ -53,6 +53,7 @@ The following text describes how it works.
     - target_vacancies
     - development_templates, development_template_components
     - development_constraints
+    - land_use_types, building_types
     - other dependent tables, e.g. households and jobs, for computing vacancies etc.
 2. Table **zoning_heights** with the following columns:
     - plan_type_id
@@ -64,7 +65,8 @@ The following text describes how it works.
     - Feasibility model: [proforma.yaml](https://github.com/psrc/urbansim2/blob/master/configs/proforma.yaml)
     - Developer picker: [developer.yaml](https://github.com/psrc/urbansim2/blob/master/configs/developer.yaml)
 
-    See those files for additional constraints and assumptions.  
+    See those files for additional constraints and assumptions.
+5. For computing rent, **coefficients file** from the Opus expected sales price model exported into csv, called "expected_sales_unit_price_component_model_coefficients.csv". It is expected to be in the data directory.
 
 ## Feasibility model
 
@@ -72,6 +74,7 @@ It is implemented in the orca step [`proforma_feasibility`](https://github.com/p
 
 1. Using the parcel_zoning dataset, parcel attributes `max_far`, `max_dua`, `max_height` are derived. Using the buildings table, attributes `ave_unit_size` and `land_cost` are computed. 
 2. The parcel dataset is reduced to empty parcels and those that can be redeveloped. This dataset will be further called "sites". The redevelopment filter is set in the model, currently the variable [capacity_opportunity_non_gov](https://github.com/psrc/urbansim2/blob/c242afd9904baad9327e5a34c8755a1468470a8f/psrc_urbansim/vars/variables_parcels.py#L66) which does include empty parcels.
+3. Dataset [proforma_settings](https://github.com/psrc/urbansim2/blob/master/psrc_urbansim/sqftproforma.py#L11) is created using development templates and its components. It contains the universal set of forms that can be developed. 
 3. Create a feasibility dataset, i.e. set of projects that can be developed on parcels (function [`run_feasibility`](https://github.com/psrc/urbansim2/blob/fd48bf15e5fcc985abc86d52d7e4fb66f339d89e/psrc_urbansim/developer_models.py#L175); it is adopted from [here](https://github.com/urbansim/urbansim_parcels/blob/master/urbansim_parcels/utils.py#L744)):
     1. Object of class `SqFtProForma` is created. It holds default settings about forms.
     2. This object is updated, so that the default values are replaced with values coming from templates and template components. It results in 34 forms (from 8 building types).
