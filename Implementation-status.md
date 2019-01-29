@@ -59,8 +59,10 @@ The following text describes how it works.
     - plan_type_id
     - max_far (maximum far allowed by zoning)
     - max_dua (maximum dwelling units per acre allowed by zoning)
-    - max_height (maximum height allowed by zoning)
-3. Table **parcel_zoning** is automatically created by combining development_constraints and zoning_heights. It is indexed by three attributes: parcel_id, generic_land_use_type_id, constraint_type
+    - max_height (maximum height in ft allowed by zoning)
+    - max_coverage (between 0 and 1 with missing values being -1; it is applied to the height only as far and dua have that info already incorporated)
+    - a column for each generic building type (office, commercial, industrial, mixed_use) with values 0 or 1 indicating which type is allowed. Residential building types are merged together into one column called "residential".
+3. Table **parcel_zoning** is automatically created by disaggregating zoning_heights to parcels.
 4. **Configurations**:
     - Feasibility model: [proforma.yaml](https://github.com/psrc/urbansim2/blob/master/configs/proforma.yaml)
     - Developer picker: [developer.yaml](https://github.com/psrc/urbansim2/blob/master/configs/developer.yaml)
@@ -72,7 +74,7 @@ The following text describes how it works.
 
 It is implemented in the orca step [`proforma_feasibility`](https://github.com/psrc/urbansim2/blob/c242afd9904baad9327e5a34c8755a1468470a8f/psrc_urbansim/models.py#L273) and in the [run_feasibility](https://github.com/psrc/urbansim2/blob/c242afd9904baad9327e5a34c8755a1468470a8f/psrc_urbansim/sqftproforma.py#L121) function.
 
-1. Using the parcel_zoning dataset, parcel attributes `max_far`, `max_dua`, `max_height` are derived. Using the buildings table, attributes `ave_unit_size` and `land_cost` are computed. 
+1. Using the parcel_zoning dataset, parcel attributes `max_far`, `max_dua`, `max_height`, and `max_coverage` are derived. Using the buildings table, attributes `ave_unit_size` and `land_cost` are computed. 
 2. The parcel dataset is reduced to empty parcels and those that can be redeveloped. This dataset will be further called "sites". The redevelopment filter is set in the model, currently the variable [capacity_opportunity_non_gov](https://github.com/psrc/urbansim2/blob/c242afd9904baad9327e5a34c8755a1468470a8f/psrc_urbansim/vars/variables_parcels.py#L66) which does include empty parcels.
 3. Dataset [proforma_settings](https://github.com/psrc/urbansim2/blob/master/psrc_urbansim/sqftproforma.py#L11) is created using development templates and its components. It contains the universal set of forms that can be developed. 
 4. Create a feasibility dataset, i.e. set of projects that can be developed on parcels (function [`run_feasibility`](https://github.com/psrc/urbansim2/blob/fd48bf15e5fcc985abc86d52d7e4fb66f339d89e/psrc_urbansim/developer_models.py#L175); it is adopted from [here](https://github.com/urbansim/urbansim_parcels/blob/master/urbansim_parcels/utils.py#L744)):
